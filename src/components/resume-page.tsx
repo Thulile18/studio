@@ -94,38 +94,17 @@ const resumeSchema = z.object({
 
 const defaultValues: ResumeData = {
   personalInfo: {
-    name: "John Doe",
-    email: "john.doe@example.com",
-    phone: "123-456-7890",
-    address: "123 Main St, Anytown, USA",
-    linkedin: "https://www.linkedin.com/in/johndoe",
-    portfolio: "https://johndoe.dev",
+    name: "",
+    email: "",
+    phone: "",
+    address: "",
+    linkedin: "",
+    portfolio: "",
   },
-  summary:
-    "Highly motivated and experienced software engineer with a passion for creating innovative solutions. Proficient in full-stack development, with a strong focus on modern web technologies.",
-  experience: [
-    {
-      id: "1",
-      jobTitle: "Senior Software Engineer",
-      company: "Tech Corp",
-      location: "San Francisco, CA",
-      startDate: "2020-01-01",
-      endDate: "Present",
-      description:
-        "Led the development of a new microservices-based architecture, improving system scalability and performance by 30%. Mentored junior engineers and conducted code reviews.",
-    },
-  ],
-  education: [
-    {
-      id: "1",
-      degree: "B.S. in Computer Science",
-      school: "State University",
-      location: "Anytown, USA",
-      startDate: "2016-09-01",
-      endDate: "2020-05-01",
-    },
-  ],
-  skills: ["JavaScript", "TypeScript", "React", "Node.js", "Python", "SQL"],
+  summary: "",
+  experience: [],
+  education: [],
+  skills: [],
 };
 
 export function ResumePage() {
@@ -250,205 +229,207 @@ export function ResumePage() {
               </header>
 
               <FormProvider {...form}>
-                <Card>
-                  <CardHeader>
-                    <CardTitle>Templates</CardTitle>
-                    <CardDescription>
-                      Choose an ATS-friendly template.
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <RadioGroup
-                      value={selectedTemplate}
-                      onValueChange={setSelectedTemplate}
-                      className="gap-4"
-                    >
-                      {templates.map((template) => (
-                        <FormItem key={template.id} className="flex items-center space-x-3 space-y-0">
-                          <FormControl>
-                            <RadioGroupItem value={template.id} id={template.id} />
-                          </FormControl>
-                          <FormLabel htmlFor={template.id} className="font-normal">
-                            {template.name}
-                          </FormLabel>
-                        </FormItem>
-                      ))}
-                    </RadioGroup>
-                  </CardContent>
-                </Card>
-
                 <Form {...form}>
-                  <form className="space-y-6">
-                    <Accordion
-                      type="multiple"
-                      defaultValue={["personal-info"]}
-                      className="w-full"
-                    >
-                      <AccordionItem value="personal-info">
-                        <AccordionTrigger className="text-lg font-semibold">
-                          <div className="flex items-center gap-3">
-                            <User className="h-5 w-5" /> Personal Information
-                          </div>
-                        </AccordionTrigger>
-                        <AccordionContent className="pt-4 space-y-4">
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                             <FormField control={form.control} name="personalInfo.name" render={({ field }) => (
-                                <FormItem><FormLabel>Full Name</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                              )} />
-                              <FormField control={form.control} name="personalInfo.email" render={({ field }) => (
-                                <FormItem><FormLabel>Email</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                              )} />
-                              <FormField control={form.control} name="personalInfo.phone" render={({ field }) => (
-                                <FormItem><FormLabel>Phone</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                              )} />
-                              <FormField control={form.control} name="personalInfo.address" render={({ field }) => (
-                                <FormItem><FormLabel>Address</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                              )} />
-                              <FormField control={form.control} name="personalInfo.linkedin" render={({ field }) => (
-                                <FormItem><FormLabel>LinkedIn Profile</FormLabel><FormControl><Input {...field} placeholder="https://linkedin.com/in/..." /></FormControl><FormMessage /></FormItem>
-                              )} />
-                              <FormField control={form.control} name="personalInfo.portfolio" render={({ field }) => (
-                                <FormItem><FormLabel>Portfolio/Website</FormLabel><FormControl><Input {...field} placeholder="https://your-site.com" /></FormControl><FormMessage /></FormItem>
-                              )} />
-                          </div>
-                        </AccordionContent>
-                      </AccordionItem>
-                      
-                       <AccordionItem value="summary">
-                        <AccordionTrigger className="text-lg font-semibold">
-                          <div className="flex items-center gap-3">
-                            <BookText className="h-5 w-5" /> Professional Summary
-                          </div>
-                        </AccordionTrigger>
-                        <AccordionContent className="pt-4">
-                           <FormField control={form.control} name="summary" render={({ field }) => (
-                            <FormItem><FormLabel>Summary</FormLabel><FormControl><Textarea {...field} rows={5} /></FormControl><FormMessage /></FormItem>
-                          )} />
-                        </AccordionContent>
-                      </AccordionItem>
+                  <div className="space-y-6">
+                    <Card>
+                      <CardHeader>
+                        <CardTitle>Templates</CardTitle>
+                        <CardDescription>
+                          Choose an ATS-friendly template.
+                        </CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        <RadioGroup
+                          value={selectedTemplate}
+                          onValueChange={setSelectedTemplate}
+                          className="gap-4"
+                        >
+                          {templates.map((template) => (
+                            <FormItem key={template.id} className="flex items-center space-x-3 space-y-0">
+                              <FormControl>
+                                <RadioGroupItem value={template.id} id={template.id} />
+                              </FormControl>
+                              <FormLabel htmlFor={template.id} className="font-normal">
+                                {template.name}
+                              </FormLabel>
+                            </FormItem>
+                          ))}
+                        </RadioGroup>
+                      </CardContent>
+                    </Card>
 
-                      <AccordionItem value="experience">
-                        <AccordionTrigger className="text-lg font-semibold">
-                          <div className="flex items-center gap-3">
-                            <Briefcase className="h-5 w-5" /> Work Experience
-                          </div>
-                        </AccordionTrigger>
-                        <AccordionContent className="pt-4 space-y-4">
-                          {experienceFields.map((field, index) => (
-                            <Card key={field.id} className="bg-card/50">
-                              <CardHeader className="flex flex-row items-center justify-between py-3">
-                                <CardTitle className="text-base">Experience {index + 1}</CardTitle>
-                                <Button type="button" variant="ghost" size="icon" onClick={() => removeExperience(index)}>
-                                  <Trash2 className="h-4 w-4" />
-                                </Button>
-                              </CardHeader>
-                              <CardContent className="space-y-4">
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                  <FormField control={form.control} name={`experience.${index}.jobTitle`} render={({ field }) => (
-                                    <FormItem><FormLabel>Job Title</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                                  )} />
-                                  <FormField control={form.control} name={`experience.${index}.company`} render={({ field }) => (
-                                    <FormItem><FormLabel>Company</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                                  )} />
-                                   <FormField control={form.control} name={`experience.${index}.location`} render={({ field }) => (
-                                    <FormItem><FormLabel>Location</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                                  )} />
-                                  <div className="grid grid-cols-2 gap-4">
-                                    <FormField control={form.control} name={`experience.${index}.startDate`} render={({ field }) => (
-                                      <FormItem><FormLabel>Start Date</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>
-                                    )} />
-                                    <FormField control={form.control} name={`experience.${index}.endDate`} render={({ field }) => (
-                                      <FormItem><FormLabel>End Date</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>
-                                    )} />
-                                  </div>
-                                </div>
-                                <FormField control={form.control} name={`experience.${index}.description`} render={({ field }) => (
-                                  <FormItem><FormLabel>Description</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>
+                    <form className="space-y-6">
+                      <Accordion
+                        type="multiple"
+                        defaultValue={["personal-info"]}
+                        className="w-full"
+                      >
+                        <AccordionItem value="personal-info">
+                          <AccordionTrigger className="text-lg font-semibold">
+                            <div className="flex items-center gap-3">
+                              <User className="h-5 w-5" /> Personal Information
+                            </div>
+                          </AccordionTrigger>
+                          <AccordionContent className="pt-4 space-y-4">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                               <FormField control={form.control} name="personalInfo.name" render={({ field }) => (
+                                  <FormItem><FormLabel>Full Name</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
                                 )} />
-                              </CardContent>
-                            </Card>
-                          ))}
-                          <Button type="button" variant="outline" onClick={() => appendExperience({ id: Date.now().toString(), jobTitle: '', company: '', location: '', startDate: '', endDate: '', description: '' })}>
-                            <Plus className="mr-2 h-4 w-4" /> Add Experience
-                          </Button>
-                        </AccordionContent>
-                      </AccordionItem>
+                                <FormField control={form.control} name="personalInfo.email" render={({ field }) => (
+                                  <FormItem><FormLabel>Email</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                                )} />
+                                <FormField control={form.control} name="personalInfo.phone" render={({ field }) => (
+                                  <FormItem><FormLabel>Phone</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                                )} />
+                                <FormField control={form.control} name="personalInfo.address" render={({ field }) => (
+                                  <FormItem><FormLabel>Address</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                                )} />
+                                <FormField control={form.control} name="personalInfo.linkedin" render={({ field }) => (
+                                  <FormItem><FormLabel>LinkedIn Profile</FormLabel><FormControl><Input {...field} placeholder="https://linkedin.com/in/..." /></FormControl><FormMessage /></FormItem>
+                                )} />
+                                <FormField control={form.control} name="personalInfo.portfolio" render={({ field }) => (
+                                  <FormItem><FormLabel>Portfolio/Website</FormLabel><FormControl><Input {...field} placeholder="https://your-site.com" /></FormControl><FormMessage /></FormItem>
+                                )} />
+                            </div>
+                          </AccordionContent>
+                        </AccordionItem>
+                        
+                         <AccordionItem value="summary">
+                          <AccordionTrigger className="text-lg font-semibold">
+                            <div className="flex items-center gap-3">
+                              <BookText className="h-5 w-5" /> Professional Summary
+                            </div>
+                          </AccordionTrigger>
+                          <AccordionContent className="pt-4">
+                             <FormField control={form.control} name="summary" render={({ field }) => (
+                              <FormItem><FormLabel>Summary</FormLabel><FormControl><Textarea {...field} rows={5} /></FormControl><FormMessage /></FormItem>
+                            )} />
+                          </AccordionContent>
+                        </AccordionItem>
 
-                      <AccordionItem value="education">
-                        <AccordionTrigger className="text-lg font-semibold">
-                          <div className="flex items-center gap-3">
-                            <GraduationCap className="h-5 w-5" /> Education
-                          </div>
-                        </AccordionTrigger>
-                        <AccordionContent className="pt-4 space-y-4">
-                          {educationFields.map((field, index) => (
-                             <Card key={field.id} className="bg-card/50">
-                              <CardHeader className="flex flex-row items-center justify-between py-3">
-                                <CardTitle className="text-base">Education {index + 1}</CardTitle>
-                                <Button type="button" variant="ghost" size="icon" onClick={() => removeEducation(index)}>
-                                  <Trash2 className="h-4 w-4" />
-                                </Button>
-                              </CardHeader>
-                              <CardContent className="space-y-4">
-                                  <FormField control={form.control} name={`education.${index}.degree`} render={({ field }) => (
-                                    <FormItem><FormLabel>Degree/Certificate</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                                  )} />
-                                  <FormField control={form.control} name={`education.${index}.school`} render={({ field }) => (
-                                    <FormItem><FormLabel>School/Institution</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                                  )} />
-                                   <FormField control={form.control} name={`education.${index}.location`} render={({ field }) => (
-                                    <FormItem><FormLabel>Location</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                                  )} />
-                                  <div className="grid grid-cols-2 gap-4">
-                                    <FormField control={form.control} name={`education.${index}.startDate`} render={({ field }) => (
-                                      <FormItem><FormLabel>Start Date</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>
+                        <AccordionItem value="experience">
+                          <AccordionTrigger className="text-lg font-semibold">
+                            <div className="flex items-center gap-3">
+                              <Briefcase className="h-5 w-5" /> Work Experience
+                            </div>
+                          </AccordionTrigger>
+                          <AccordionContent className="pt-4 space-y-4">
+                            {experienceFields.map((field, index) => (
+                              <Card key={field.id} className="bg-card/50">
+                                <CardHeader className="flex flex-row items-center justify-between py-3">
+                                  <CardTitle className="text-base">Experience {index + 1}</CardTitle>
+                                  <Button type="button" variant="ghost" size="icon" onClick={() => removeExperience(index)}>
+                                    <Trash2 className="h-4 w-4" />
+                                  </Button>
+                                </CardHeader>
+                                <CardContent className="space-y-4">
+                                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <FormField control={form.control} name={`experience.${index}.jobTitle`} render={({ field }) => (
+                                      <FormItem><FormLabel>Job Title</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
                                     )} />
-                                    <FormField control={form.control} name={`education.${index}.endDate`} render={({ field }) => (
-                                      <FormItem><FormLabel>End Date</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>
+                                    <FormField control={form.control} name={`experience.${index}.company`} render={({ field }) => (
+                                      <FormItem><FormLabel>Company</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
                                     )} />
+                                     <FormField control={form.control} name={`experience.${index}.location`} render={({ field }) => (
+                                      <FormItem><FormLabel>Location</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                                    )} />
+                                    <div className="grid grid-cols-2 gap-4">
+                                      <FormField control={form.control} name={`experience.${index}.startDate`} render={({ field }) => (
+                                        <FormItem><FormLabel>Start Date</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>
+                                      )} />
+                                      <FormField control={form.control} name={`experience.${index}.endDate`} render={({ field }) => (
+                                        <FormItem><FormLabel>End Date</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>
+                                      )} />
+                                    </div>
                                   </div>
-                              </CardContent>
-                            </Card>
-                          ))}
-                           <Button type="button" variant="outline" onClick={() => appendEducation({ id: Date.now().toString(), degree: '', school: '', location: '', startDate: '', endDate: '' })}>
-                            <Plus className="mr-2 h-4 w-4" /> Add Education
-                          </Button>
-                        </AccordionContent>
-                      </AccordionItem>
+                                  <FormField control={form.control} name={`experience.${index}.description`} render={({ field }) => (
+                                    <FormItem><FormLabel>Description</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>
+                                  )} />
+                                </CardContent>
+                              </Card>
+                            ))}
+                            <Button type="button" variant="outline" onClick={() => appendExperience({ id: Date.now().toString(), jobTitle: '', company: '', location: '', startDate: '', endDate: '', description: '' })}>
+                              <Plus className="mr-2 h-4 w-4" /> Add Experience
+                            </Button>
+                          </AccordionContent>
+                        </AccordionItem>
 
-                      <AccordionItem value="skills">
-                        <AccordionTrigger className="text-lg font-semibold">
-                           <div className="flex items-center gap-3">
-                            <Sparkles className="h-5 w-5" /> Skills
-                          </div>
-                        </AccordionTrigger>
-                        <AccordionContent className="pt-4 space-y-4">
-                          <FormItem>
-                            <FormLabel>Add a skill</FormLabel>
-                            <FormControl>
-                              <Input
-                                value={currentSkill}
-                                onChange={(e) => setCurrentSkill(e.target.value)}
-                                onKeyDown={handleAddSkill}
-                                placeholder="Type a skill and press Enter"
-                              />
-                            </FormControl>
-                          </FormItem>
-                          <div className="flex flex-wrap gap-2">
-                             {skillFields.map((field, index) => (
-                                <Badge key={field.id} variant="secondary" className="text-sm py-1 pl-3 pr-1">
-                                  {form.getValues(`skills.${index}`)}
-                                  <button type="button" onClick={() => removeSkill(index)} className="ml-2 rounded-full hover:bg-muted-foreground/20 p-0.5">
-                                    <Trash2 className="h-3 w-3" />
-                                  </button>
-                                </Badge>
-                             ))}
-                          </div>
-                        </AccordionContent>
-                      </AccordionItem>
+                        <AccordionItem value="education">
+                          <AccordionTrigger className="text-lg font-semibold">
+                            <div className="flex items-center gap-3">
+                              <GraduationCap className="h-5 w-5" /> Education
+                            </div>
+                          </AccordionTrigger>
+                          <AccordionContent className="pt-4 space-y-4">
+                            {educationFields.map((field, index) => (
+                               <Card key={field.id} className="bg-card/50">
+                                <CardHeader className="flex flex-row items-center justify-between py-3">
+                                  <CardTitle className="text-base">Education {index + 1}</CardTitle>
+                                  <Button type="button" variant="ghost" size="icon" onClick={() => removeEducation(index)}>
+                                    <Trash2 className="h-4 w-4" />
+                                  </Button>
+                                </CardHeader>
+                                <CardContent className="space-y-4">
+                                    <FormField control={form.control} name={`education.${index}.degree`} render={({ field }) => (
+                                      <FormItem><FormLabel>Degree/Certificate</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                                    )} />
+                                    <FormField control={form.control} name={`education.${index}.school`} render={({ field }) => (
+                                      <FormItem><FormLabel>School/Institution</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                                    )} />
+                                     <FormField control={form.control} name={`education.${index}.location`} render={({ field }) => (
+                                      <FormItem><FormLabel>Location</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                                    )} />
+                                    <div className="grid grid-cols-2 gap-4">
+                                      <FormField control={form.control} name={`education.${index}.startDate`} render={({ field }) => (
+                                        <FormItem><FormLabel>Start Date</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>
+                                      )} />
+                                      <FormField control={form.control} name={`education.${index}.endDate`} render={({ field }) => (
+                                        <FormItem><FormLabel>End Date</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>
+                                      )} />
+                                    </div>
+                                </CardContent>
+                              </Card>
+                            ))}
+                             <Button type="button" variant="outline" onClick={() => appendEducation({ id: Date.now().toString(), degree: '', school: '', location: '', startDate: '', endDate: '' })}>
+                              <Plus className="mr-2 h-4 w-4" /> Add Education
+                            </Button>
+                          </AccordionContent>
+                        </AccordionItem>
 
-                    </Accordion>
-                  </form>
+                        <AccordionItem value="skills">
+                          <AccordionTrigger className="text-lg font-semibold">
+                             <div className="flex items-center gap-3">
+                              <Sparkles className="h-5 w-5" /> Skills
+                            </div>
+                          </AccordionTrigger>
+                          <AccordionContent className="pt-4 space-y-4">
+                            <FormItem>
+                              <FormLabel>Add a skill</FormLabel>
+                              <FormControl>
+                                <Input
+                                  value={currentSkill}
+                                  onChange={(e) => setCurrentSkill(e.target.value)}
+                                  onKeyDown={handleAddSkill}
+                                  placeholder="Type a skill and press Enter"
+                                />
+                              </FormControl>
+                            </FormItem>
+                            <div className="flex flex-wrap gap-2">
+                               {skillFields.map((field, index) => (
+                                  <Badge key={field.id} variant="secondary" className="text-sm py-1 pl-3 pr-1">
+                                    {form.getValues(`skills.${index}`)}
+                                    <button type="button" onClick={() => removeSkill(index)} className="ml-2 rounded-full hover:bg-muted-foreground/20 p-0.5">
+                                      <Trash2 className="h-3 w-3" />
+                                    </button>
+                                  </Badge>
+                               ))}
+                            </div>
+                          </AccordionContent>
+                        </AccordionItem>
+
+                      </Accordion>
+                    </form>
+                  </div>
                 </Form>
               </FormProvider>
             </div>
