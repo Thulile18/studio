@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "template-1",
+      "description": "Modern resume template with a clean layout.",
+      "imageUrl": "https://images.unsplash.com/photo-1760405456789-aa8e3c6601ff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxyZXN1bWUlMjB0ZW1wbGF0ZXxlbnwwfHx8fDE3NjQxMTE4ODR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "resume template"
+    },
+    {
+      "id": "template-2",
+      "description": "Classic resume template with a professional design.",
+      "imageUrl": "https://images.unsplash.com/photo-1762708591156-d4db35ae013a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxyZXN1bWUlMjBjbGFzc2ljfGVufDB8fHx8MTc2NDE4OTk5Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "resume classic"
+    },
+    {
+      "id": "template-3",
+      "description": "Creative resume template for showcasing projects.",
+      "imageUrl": "https://images.unsplash.com/photo-1509018744829-0d6863ca2da1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyZXN1bWUlMjBjcmVhdGl2ZXxlbnwwfHx8fDE3NjQxMTE4ODN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "resume creative"
+    }
+  ]
 }
