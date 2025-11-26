@@ -4,7 +4,6 @@ import { useState } from "react";
 import { useForm, useFieldArray, FormProvider } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import Image from "next/image";
 import { atsResumeOptimization } from "@/ai/flows/ats-resume-optimization";
 import type { ResumeData, Template } from "@/lib/types";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -57,6 +56,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 const resumeSchema = z.object({
   personalInfo: z.object({
@@ -249,47 +249,34 @@ export function ResumePage() {
                 </div>
               </header>
 
-              <Card>
-                <CardHeader>
-                  <CardTitle>Templates</CardTitle>
-                  <CardDescription>
-                    Choose an ATS-friendly template.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                    {templates.map((template) => (
-                      <button
-                        key={template.id}
-                        onClick={() => setSelectedTemplate(template.id)}
-                        className={`relative rounded-lg overflow-hidden border-2 transition-all duration-200 ${
-                          selectedTemplate === template.id
-                            ? "border-primary ring-2 ring-primary ring-offset-2 ring-offset-background"
-                            : "border-border hover:border-primary/50"
-                        }`}
-                      >
-                        <Image
-                          src={template.imageUrl}
-                          alt={template.name}
-                          width={400}
-                          height={566}
-                          data-ai-hint={template.imageHint}
-                          className="aspect-[400/566] object-cover"
-                        />
-                         {selectedTemplate === template.id && (
-                          <div className="absolute inset-0 bg-primary/20 flex items-center justify-center">
-                            <div className="bg-primary text-primary-foreground rounded-full p-2">
-                              <Check className="h-5 w-5" />
-                            </div>
-                          </div>
-                        )}
-                      </button>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-
               <FormProvider {...form}>
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Templates</CardTitle>
+                    <CardDescription>
+                      Choose an ATS-friendly template.
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <RadioGroup
+                      value={selectedTemplate}
+                      onValueChange={setSelectedTemplate}
+                      className="gap-4"
+                    >
+                      {templates.map((template) => (
+                        <FormItem key={template.id} className="flex items-center space-x-3 space-y-0">
+                          <FormControl>
+                            <RadioGroupItem value={template.id} id={template.id} />
+                          </FormControl>
+                          <FormLabel htmlFor={template.id} className="font-normal">
+                            {template.name}
+                          </FormLabel>
+                        </FormItem>
+                      ))}
+                    </RadioGroup>
+                  </CardContent>
+                </Card>
+
                 <Form {...form}>
                   <form className="space-y-6">
                     <Accordion

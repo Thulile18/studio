@@ -15,7 +15,7 @@ export function ResumePreview({ formData, templateId }: ResumePreviewProps) {
   const { personalInfo, summary, experience, education, skills } = formData;
 
   const formatDate = (dateString: string) => {
-    if (!dateString) return "Present";
+    if (!dateString || dateString === "Present") return "Current";
     try {
       const date = new Date(dateString);
       return date.toLocaleDateString("en-US", {
